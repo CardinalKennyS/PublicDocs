@@ -24,6 +24,22 @@ This page separates confirmed implementation from pilot assumptions and planned 
 | Support operations | Published contact only | `contact@cardinalweb3.com` is the verified public contact in Cardinal documentation. A dedicated support mailbox, tenant-scoped ticket queue and response SLA are not yet confirmed. |
 | Mainnet deployment | Not yet verified | Requires final configuration, monitoring and security review. |
 
+## Payment integrity and agent controls
+
+Reviewed 1 December 2026. A development implementation now connects signed business payment requests with bounded agent payment preparation.
+
+| Control | Development scope |
+| --- | --- |
+| Counterparty review | A separate reviewer attests to recorded counterparty details. This is a review record, not automatic proof of legal identity. |
+| Payment-request binding | Supplier signatures and exact request hashes bind recipient, network, token, amount and invoice/profile versions; changed instructions require fresh verification. |
+| Human approval | Exact, single-use signed approvals precede unsigned preparation. |
+| Coordinated spending | Shared treasury and same-recipient budgets are checked across agents for the configured network, token and source wallet. |
+| Evidence history | Retains assessments, approvals and preparation records for review. |
+
+These controls are internal development features, disabled in production. They do not sign, broadcast, custody or reverse payments. They do not establish that a supplier is legitimate or detect all fraud.
+
+Customer release still requires real-wallet validation, production roles and tenant isolation, a protected signing boundary, settlement reconciliation and independent security review.
+
 <Info>
   Documentation records reviewed implementation status. A feature branch or controlled demonstration is not automatically a production release.
 </Info>
